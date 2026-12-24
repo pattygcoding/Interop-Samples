@@ -38,7 +38,7 @@ const currentLabel = computed<string>(
 // uppercase label the rest of the page uses.  Sample names get the same treatment:
 // "JavaScript with C#" should not shout.
 const labelClass = computed<string>(() =>
-    props.id === "sample" ? "font-mono text-[11px] tracking-normal" : "micro",
+    props.id === "sample" ? "text-[11px]" : "micro",
 );
 
 function pick(value: string): void {
