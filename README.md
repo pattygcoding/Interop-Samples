@@ -300,14 +300,15 @@ Every sample is browsable as a web dashboard - the same shape as the author's
 **<https://interop.pattygcoding.com/>**:
 
 - **Languages** lists the 37 host languages, each with how many samples it holds.
-- **Samples** lists the 88 pairings, one row per pair: the host language in the left
-  half and the guest in the right, filterable by host language, bridge style (child
-  process, native linking, ports, in-process API, JVM bytecode, embedding) and guest
-  language.
-- Every pairing is drawn as two halves side by side - the host language and its
-  program(s) in the left half, the guest and its helper in the right, 50/50 - so the
-  interop is visible without switching files. The pairings read guest-alphabetical, and
-  a **Pairing** switcher in the header moves a host's page between them.
+- **Samples** lists the 88 pairings under their bridge family, one row per pair: the
+  host language in the left half and the guest in the right, filterable by host
+  language, bridge style (child process, native linking, ports, in-process API, JVM
+  bytecode, embedding) and guest language.
+- The Workbench shows the selected pairing in a center panel (both program halves
+  side by side, host on the left and guest on the right, 50/50) and a right inspector
+  with the pairing details (host, guest, bridge, platform) and the expected output.
+  The pairings read guest-alphabetical, and a **Pairing** switcher moves a host's
+  page between them.
 - Each pairing has three tabs: **Source Code** (both halves, Prism highlighting, line
   numbers, a copy button per file), **Docs** (the sample's own `README.md`, rendered)
   and **Expected Output** (the fenced block from that README).

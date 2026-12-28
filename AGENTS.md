@@ -38,6 +38,20 @@ Before making changes, read the relevant folders there:
 7. Commit locally as part of finishing. GitHub push window (strict): no pushes or deploys to Patrick's GitHub account from 9:00 AM to 5:00 PM Eastern, Mon-Fri (weekends/before 9:00 AM fine). Hold pushes during the window and push/deploy at 5:05 PM ET or later. Verify the live result when deploying.
 8. Respect the stop conditions and caps in `ai/agent-loops.md`; small, scoped diffs only.
 
+## Showcase components
+
+`src/components/` holds the Workbench shell and panels:
+
+- `AppTopbar.vue` - branded top bar, Portfolio/Repository links and theme toggle.
+- `AppSidebar.vue` - grouped directory drawer/sidebar with search, browse mode tabs and facet filters.
+- `ItemList.vue` - grouped directory rows (samples by bridge family, languages under the host-language heading).
+- `Workspace.vue` - desktop header, center source/docs/output panel, right inspector (pairing card and expected-output card) and the mobile bottom bar.
+- `FacetDropdown.vue` - height-capped custom dropdown used by filters and the pairing switcher.
+- `SourceView.vue`, `ProgramColumn.vue`, `FilePanel.vue` - host and guest program columns with line numbers, highlighting and copy.
+- `DocsView.vue`, `OutputView.vue` - rendered sample README and expected-output panes.
+- `MarkdownView.vue`, `MarkdownCode.vue` - the README renderer.
+- `EmptyState.vue` - shown when `public/interop-data.js` is missing.
+
 ## Repo-specific overrides
 
 <!-- Fill in when the repo takes shape: package manager, commands (typecheck/lint/test/build),
