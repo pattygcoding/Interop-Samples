@@ -42,7 +42,7 @@ Before making changes, read the relevant folders there:
 
 `src/components/` holds the Workbench shell and panels:
 
-- `AppTopbar.vue` - branded top bar, Portfolio/Repository links and theme toggle.
+- `AppTopbar, HomePage.vue` - branded top bar, Portfolio/Repository links and theme toggle.
 - `AppSidebar.vue` - grouped directory drawer/sidebar with search, browse mode tabs and facet filters.
 - `ItemList.vue` - grouped directory rows (samples by bridge family, languages under the host-language heading).
 - `Workspace.vue` - desktop header, center source/docs/output panel, right inspector (pairing card and expected-output card) and the mobile bottom bar.

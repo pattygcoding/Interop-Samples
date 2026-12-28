@@ -8,6 +8,8 @@ export type TabId = "code" | "docs" | "output";
 
 export type ModeId = "languages" | "samples";
 
+export type SortMode = "category" | "alpha";
+
 /** Which side of the pairing a file belongs to: the program that starts the
  *  other one, the helper it starts, or the glue a toolchain needs. */
 export type FileRole = "host" | "guest" | "support";

@@ -1,5 +1,5 @@
 import { computed, reactive } from "vue";
-import type { FileEntry, Language, ModeId, Named, Sample, TabId } from "../types";
+import type { FileEntry, Language, ModeId, Named, Sample, TabId, SortMode } from "../types";
 import * as data from "./data";
 
 export type MenuId = "host" | "bridge" | "guest" | "sample";
@@ -181,6 +181,9 @@ export const state = reactive({
     guest: "All",
     /** Which list the sidebar is showing: every pairing, or one row per host language. */
     mode: "samples" as ModeId,
+    sortMode: "category" as SortMode,
+    /** The landing page at the site root. */
+    home: false,
     /** The mobile drawer: a slide-in sidebar below `lg`. */
     sidebarOpen: false,
     /** The one filter dropdown allowed open at a time. */
@@ -423,6 +426,10 @@ export function selectSample(sampleId: string): void {
 
 // The pill only chooses which list the sidebar shows; the pairing on screen is the
 // address, and switching lists never moves it.
+export function setSortMode(mode: SortMode): void {
+    state.sortMode = mode;
+}
+
 export function setMode(mode: ModeId): void {
     if (mode === state.mode) {
         return;
@@ -471,7 +478,15 @@ export function initSession(): void {
     if (!data.hasData) {
         return;
     }
+    const params = new URLSearchParams(window.location.search || "");
+    const tail = window.location.pathname.slice(APP_DIR.length).replace(/\/+$/, "");
+    if ((tail === "" || tail === "index.html") && !params.has("item")) {
+        state.home = true;
+        state.sampleId = null;
+        return;
+    }
     const target = locationState();
+    state.home = false;
     state.sampleId = target.sampleId ?? data.defaultSampleId();
     state.mode = target.namedLanguage ? "languages" : "samples";
     applyingHistory = true;
@@ -481,3 +496,5 @@ export function initSession(): void {
 
     window.addEventListener("popstate", applyLocation);
 }
+
+export const entryUrl = computed<string>(() => stateUrl(data.defaultSampleId() ?? "", "code"));

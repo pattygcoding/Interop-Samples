@@ -8,6 +8,9 @@ import { activeSample, listMessage, selectLanguage, selectPairing, state, stateU
 // carries a bridge family per sample, so Samples mode groups by that; languages have
 // no category field of their own, so they sit under one host-language heading.
 const sampleGroups = computed<{ name: string; items: Sample[] }[]>(() => {
+    if (state.sortMode === "alpha") {
+        return [{ name: "", items: [...visibleSamples.value].sort((a, b) => a.name.localeCompare(b.name)) }];
+    }
     const byFamily: Record<string, Sample[]> = {};
     for (const item of visibleSamples.value) {
         const name = item.bridgeFamily?.name || "Other";
@@ -23,7 +26,7 @@ const languageGroups = computed<{ name: string; items: Language[] }[]>(() => {
         return [];
     }
     return [{
-        name: "Host languages",
+        name: state.sortMode === "alpha" ? "" : "Host languages",
         items: [...visibleLanguages.value].sort((a, b) => a.name.localeCompare(b.name)),
     }];
 });
@@ -61,7 +64,7 @@ function rowClass(selected: boolean): string {
         <p v-if="!visibleCount" class="micro px-3 py-2 text-fg-dim">{{ listMessage }}</p>
         <template v-else-if="state.mode === 'languages'">
             <template v-for="group in languageGroups" :key="group.name">
-                <div class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
+                <div v-if="group.name" class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
                     <span class="font-medium text-fg-muted">{{ group.name }}</span>
                     <span class="tabular-nums">{{ group.items.length }}</span>
                 </div>
@@ -80,7 +83,7 @@ function rowClass(selected: boolean): string {
         </template>
         <template v-else>
             <template v-for="group in sampleGroups" :key="group.name">
-                <div class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
+                <div v-if="group.name" class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
                     <span class="font-medium text-fg-muted">{{ group.name }}</span>
                     <span class="tabular-nums">{{ group.items.length }}</span>
                 </div>
